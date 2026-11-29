@@ -51,6 +51,6 @@ for event in events:
     print(event["username"])
 
 for event in events:
-    if event["event_type"] == "login failed":
+    if event["event_type"] == "login_failed":
         print(event["message"])
 
