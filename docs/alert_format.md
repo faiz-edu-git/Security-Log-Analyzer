@@ -1,0 +1,60 @@
+# Alert format
+
+Every alert has the same fields. The rules produce alerts, storage
+saves them, and evaluation compares them with the labels.
+
+| Field | Type | Meaning | Example |
+|---|---|---|---|
+| alert_id | text | unique ID: A- plus a 4-digit counter | A-0001 |
+| rule_id | text | which rule fired | R1 |
+| rule_name | text | the rule's name | Repeated failed logins |
+| severity | text | Low, Medium or High (see rules.md) | Medium |
+| timestamp | text | when the pattern was completed, YYYY-MM-DD HH:MM:SS | 2026-11-15 09:03:15 |
+| username | text | the account involved | sara |
+| source_ip | text | source_ip of the last event of the pattern | 10.0.0.45 |
+| event_count | integer | how many events are in the pattern | 5 |
+| reason | text | one sentence saying why it fired, with the numbers | see example |
+| evidence | list | the rows behind the alert | see example |
+
+## Evidence
+Each item in the evidence list has four fields: raw_line_no (integer),
+timestamp (text, YYYY-MM-DD HH:MM:SS), event_type (text) and
+source_ip (text).
+
+## Rules for the fields
+- Timestamps are datetime objects inside the program. In alerts, and
+  when alerts are saved, they are text in the format YYYY-MM-DD HH:MM:SS.
+- timestamp is the time of the last event that completed the pattern:
+  for R1 the 5th failure, for R2 the success, for R3 the event itself,
+  for R4 the 8th request, for R5 the 3rd denial.
+- alert_id: after all rules have run, the alerts are sorted by
+  timestamp, then rule_id, then username, and numbered A-0001, A-0002
+  and so on. The same input always gives the same IDs, which the
+  repeatability test needs.
+- reason is built from the real numbers, not written by hand.
+- Alerts never include the message text.
+- One alert per burst: if events continue past the threshold, they stay
+  in the same alert and event_count shows how many there were.
+- Saving: one row per alert. The evidence list is saved as JSON text in
+  a single column (storage decides the details).
+
+## Example (R1 for sara)
+
+    {
+      "alert_id": "A-0001",
+      "rule_id": "R1",
+      "rule_name": "Repeated failed logins",
+      "severity": "Medium",
+      "timestamp": "2026-11-15 09:03:15",
+      "username": "sara",
+      "source_ip": "10.0.0.45",
+      "event_count": 5,
+      "reason": "5 login_failed events for sara within 60 seconds (threshold: 5 within 120 seconds)",
+      "evidence": [
+        {"raw_line_no": 3, "timestamp": "2026-11-15 09:02:15", "event_type": "login_failed", "source_ip": "10.0.0.45"},
+        {"raw_line_no": 4, "timestamp": "2026-11-15 09:02:30", "event_type": "login_failed", "source_ip": "10.0.0.45"},
+        {"raw_line_no": 5, "timestamp": "2026-11-15 09:02:45", "event_type": "login_failed", "source_ip": "10.0.0.45"},
+        {"raw_line_no": 6, "timestamp": "2026-11-15 09:03:00", "event_type": "login_failed", "source_ip": "10.0.0.45"},
+        {"raw_line_no": 7, "timestamp": "2026-11-15 09:03:15", "event_type": "login_failed", "source_ip": "10.0.0.45"}
+      ]
+    }
