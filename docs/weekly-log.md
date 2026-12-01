@@ -58,6 +58,7 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - Wrote docs/threat_model.md: assets, threats the tool detects, threats to the tool itself, assumptions, ethics. Updated the R4 and R5 severity to Medium after the rule specifications were published (27 Nov).
 - Added four sources to docs/literature_matrix.md: NIST SP 800-61 Rev. 3, Python datetime, Python csv, SQLite date and time functions (28 Nov).
 - Wrote src/loganalyzer/config.py, which loads config.json and checks every value (29 Nov).
+- Checked the D2 package: design, threat model, rule specifications, alert format and config are all in the repository and the thresholds and severity levels match (1 Dec).
 #### Faizullah Khan
 - Wrote the rule specifications for R1 to R5 in docs/rules.md: conditions, steps, examples, test cases and limitations (25 to 27 Nov).
 - Confirmed the thresholds with Alishba, who aligned config.json (27 Nov).
