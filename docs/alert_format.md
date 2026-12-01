@@ -46,17 +46,17 @@ source_ip (text).
       "rule_id": "R1",
       "rule_name": "Repeated failed logins",
       "severity": "Medium",
-      "timestamp": "2026-11-15 09:03:15",
+      "timestamp": "2026-11-15 09:16:00",
       "username": "sara",
       "source_ip": "10.0.0.45",
       "event_count": 5,
       "reason": "5 login_failed events for sara within 60 seconds (threshold: 5 within 120 seconds)",
       "evidence": [
-        {"raw_line_no": 3, "timestamp": "2026-11-15 09:02:15", "event_type": "login_failed", "source_ip": "10.0.0.45"},
-        {"raw_line_no": 4, "timestamp": "2026-11-15 09:02:30", "event_type": "login_failed", "source_ip": "10.0.0.45"},
-        {"raw_line_no": 5, "timestamp": "2026-11-15 09:02:45", "event_type": "login_failed", "source_ip": "10.0.0.45"},
-        {"raw_line_no": 6, "timestamp": "2026-11-15 09:03:00", "event_type": "login_failed", "source_ip": "10.0.0.45"},
-        {"raw_line_no": 7, "timestamp": "2026-11-15 09:03:15", "event_type": "login_failed", "source_ip": "10.0.0.45"}
+        {"raw_line_no": 15, "timestamp": "2026-11-15 09:15:00", "event_type": "login_failed", "source_ip": "10.0.0.45"},
+        {"raw_line_no": 16, "timestamp": "2026-11-15 09:15:15", "event_type": "login_failed", "source_ip": "10.0.0.45"},
+        {"raw_line_no": 17, "timestamp": "2026-11-15 09:15:30", "event_type": "login_failed", "source_ip": "10.0.0.45"},
+        {"raw_line_no": 18, "timestamp": "2026-11-15 09:15:45", "event_type": "login_failed", "source_ip": "10.0.0.45"},
+        {"raw_line_no": 19, "timestamp": "2026-11-15 09:16:00", "event_type": "login_failed", "source_ip": "10.0.0.45"}
       ]
     }
 
