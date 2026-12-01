@@ -74,7 +74,7 @@ account are followed by a successful login for the same account.
 5. A success that comes before the failures, or after fewer than 5
    failures, does not count.
 
-**Example:** sara has 5 login_failed events between 09:15:00 and 09:16:00, then a login_success at 09:16:30 (30 seconds after the last failure)." Keep the rest of that paragraph, including the line saying R1 also fires.
+-**Example:** sara has 5 login_failed events between 09:15:00 and 09:16:00, then a login success at 09:16:30 (30 seconds after the last failure). This raises one R2 alert, High. R1 also raises its own Medium alert for the same failures. That is intended: R1 says "someone is guessing", R2 says "the guess may have worked".
 
 **Test cases:**
 | Case | Expected |
