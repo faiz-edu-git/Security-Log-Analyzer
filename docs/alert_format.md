@@ -37,6 +37,7 @@ source_ip (text).
   in the same alert and event_count shows how many there were.
 - Saving: one row per alert. The evidence list is saved as JSON text in
   a single column (storage decides the details).
+- raw_line_no is the line number in the input file, counting the header as line 1.
 
 ## Example (R1 for sara)
 
@@ -58,3 +59,19 @@ source_ip (text).
         {"raw_line_no": 7, "timestamp": "2026-11-15 09:03:15", "event_type": "login_failed", "source_ip": "10.0.0.45"}
       ]
     }
+
+## Reason and evidence for each rule
+
+The numbers in reason come from the real events and from config.json,
+so changing the config changes the text.
+
+| Rule | reason | event_count | evidence | timestamp and source_ip |
+|---|---|---|---|---|
+| R1 | "{n} login_failed events for {username} within {seconds} seconds (threshold: {threshold} within {window} seconds)" | number of failures in the burst | the failed-login rows | last failure |
+| R2 | "{n} login_failed events for {username} within {seconds} seconds, then a login_success {gap} seconds after the last failure (limit: {success_within} seconds)" | failures + 1 | the failed-login rows and the success row | the success |
+| R3 | "privilege_change recorded for {username}" | 1 | the event row | the event |
+| R4 | "{n} data_request events for {username} within {seconds} seconds (threshold: {threshold} within {window} seconds)" | number of requests in the burst | the request rows | last request |
+| R5 | "{n} access_denied events for {username} within {seconds} seconds (threshold: {threshold} within {window} seconds)" | number of denials in the burst | the denied rows | last denial |
+
+For example, sara's R2 alert has event_count 6 (5 failures and the
+success), which matches Alishba's labels: lines 15 to 20.
