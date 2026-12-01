@@ -33,7 +33,7 @@ All code is in `src/loganalyzer/`. Tests are in `tests/`.
 
 **Events list.** The parser returns the events sorted by `timestamp`, so the rules always receive them in time order.
 
-**Alert.** The alert fields and the severity table are defined in `rules.md`. `storage.py` follows that format.
+**Alert.** The alert fields are defined in `alert_format.md` and the severity levels in `rules.md`. `storage.py` follows that format.
 
 **Config.** Thresholds and time windows for each rule, in `config.json` (final evaluation) and `config_sample.json` (small sample tests).
 
