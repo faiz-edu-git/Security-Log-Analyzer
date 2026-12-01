@@ -70,7 +70,28 @@ SQLite database with two tables, `events` and `alerts`. Alerts can also be expor
 
 ## 7. Rules and alerts
 
-(Short section to be added by Faizullah: what each rule detects and how alerts are created. Details are in `rules.md` and `alert_format.md`.)
+The rule engine (`engine.py`) receives the sorted events and the loaded
+config. It runs rules R1 to R5 one after another. Each rule looks at
+one event type, groups the events by username (R3 checks every event on
+its own) and compares the counts and times with its thresholds from
+`config.json`. No threshold is written in the code.
+
+| Rule | Detects | Events used | Severity |
+|---|---|---|---|
+| R1 | Repeated failed logins | login_failed | Medium |
+| R2 | Success after repeated failures | login_failed, login_success | High |
+| R3 | Privileged account change | privilege_change | High |
+| R4 | Unusual request volume | data_request | Medium |
+| R5 | Repeated access denied | access_denied | Medium |
+
+**How alerts are created.** When a rule finds a pattern, it creates one
+alert for the whole burst, with the rule, severity, username, time, a
+reason built from the real numbers, and the events as evidence. After
+all rules have run, the engine sorts the alerts by timestamp, rule and
+username and numbers them A-0001, A-0002 and so on, so the same input
+always gives the same IDs. The rules never read the message text.
+The alert fields are in `alert_format.md`. The rule definitions, test
+cases and severity table are in `rules.md`.
 
 ## 8. Design decisions
 
