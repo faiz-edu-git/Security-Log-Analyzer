@@ -51,8 +51,13 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 ### Work completed
 
 #### Alishba Rafaqat
-(To be written by Alishba.)
 
+- Created config.json with the detection thresholds (24 Nov).
+- Wrote docs/design.md: pipeline, modules, data passed between them, error handling, storage, and an architecture diagram (25 to 26 Nov).
+- Aligned config.json and docs/data_dictionary.md with the rule specifications: R2 window of 120 s and R4 of 8 per 60 s (27 Nov).
+- Wrote docs/threat_model.md: assets, threats the tool detects, threats to the tool itself, assumptions, ethics. Updated the R4 and R5 severity to Medium after the rule specifications were published (27 Nov).
+- Added four sources to docs/literature_matrix.md: NIST SP 800-61 Rev. 3, Python datetime, Python csv, SQLite date and time functions (28 Nov).
+- Wrote src/loganalyzer/config.py, which loads config.json and checks every value (29 Nov).
 #### Faizullah Khan
 - Wrote the rule specifications for R1 to R5 in docs/rules.md: conditions, steps, examples, test cases and limitations (25 to 27 Nov).
 - Confirmed the thresholds with Alishba, who aligned config.json (27 Nov).
@@ -69,12 +74,20 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - Severity is fixed per rule: R1, R4, R5 Medium; R2, R3 High.
 - One alert per burst. Alert IDs are assigned after sorting, so the same input always gives the same IDs.
 - An alert's timestamp is the time the pattern was completed.
+- Thresholds are kept in config.json and not in the code. A separate config_sample.json is planned for the small test files.
+- Timestamps are saved as text in the format YYYY-MM-DD HH:MM:SS, because SQLite has no dedicated date and time type.
+- NIST SP 800-61 Rev. 3 is cited as the current version.
 
 ### Problems and how they were handled
 - The package folder name contained a hyphen and could not be imported. It was renamed.
 - The examples in the rule specs did not match the sample data. They were replaced with the real labelled cases.
+- NIST SP 800-61 Rev. 2, the version listed in the project brief, was withdrawn on 3 April 2025. The literature matrix cites Rev. 3 and notes the change.
+- The first SQLite page chosen described an old version of SQLite. It was replaced by the Date And Time Functions page, which was checked against the current documentation.
+- The R4 threshold was first proposed as 8 and later suggested as 20. It was settled at 8 per 60 s and checked against the sample data (tariq: 8 requests gives an alert, rida: 7 requests gives none).
 
 ### Plan for Week 3 (1 to 7 December)
 - Literature matrix: 4 sources on detection rules and evaluation (Faizullah).
 - alerts.py with the Alert class and to_dict, and the first pytest test (Faizullah).
 - Test plan for the rules, and a review of the parser pull request (Faizullah).
+- parser.py: read the CSV, convert both timestamp formats to datetime, validate IPs and required fields, report rejected lines, sort by time, handle JSON input (Alishba).
+- Parser tests and config_sample.json. Open the parser pull request for Faizullah to review (Alishba).
