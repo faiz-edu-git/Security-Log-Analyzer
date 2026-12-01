@@ -27,8 +27,7 @@ Rules never read the message text.
 5. If the failures continue (6, 7, 8 in the same burst), keep them in the
    same alert instead of raising a new one each time.
 
-**Example:** sara has 5 login_failed events between 09:02:15 and 09:03:15
-(60 seconds). This raises one R1 alert, Medium.
+**Example:** sara has 5 login_failed events between 09:15:00 and 09:16:00 (60 seconds). This raises one R1 alert, Medium.
 
 **Test cases:**
 | Case | Expected |
@@ -75,11 +74,7 @@ account are followed by a successful login for the same account.
 5. A success that comes before the failures, or after fewer than 5
    failures, does not count.
 
-**Example:** sara has 5 login_failed events between 09:02:15 and
-09:03:15, then a login_success at 09:03:45 (30 seconds after the last
-failure). This raises one R2 alert, High. R1 also raises its own Medium
-alert for the same failures. That is intended: R1 says "someone is
-guessing", R2 says "the guess may have worked".
+**Example:** sara has 5 login_failed events between 09:15:00 and 09:16:00, then a login_success at 09:16:30 (30 seconds after the last failure)." Keep the rest of that paragraph, including the line saying R1 also fires.
 
 **Test cases:**
 | Case | Expected |
@@ -121,10 +116,8 @@ account is compromised.
 1. Keep only privilege_change events.
 2. Raise one alert for each of them.
 
-**Example:** admin has a privilege_change event at 09:10:00 from
-192.168.1.5. This raises one R3 alert, High. The message says who was
-added, but the rule does not read it. A person reads it in the log line
-that raw_line_no points to.
+**Example:** admin has a privilege_change event at 09:18:00 from 192.168.1.5.
+The message says who was added, but the rule does not read it. A person reads it in the log line that raw_line_no points to.
 
 **Test cases:**
 | Case | Expected |
@@ -166,8 +159,7 @@ short time, which can mean automated scraping or abuse.
 4. If the requests continue (9, 10, 11 in the same burst), keep them in
    the same alert.
 
-**Example:** bilal makes 8 data_request events within 40 seconds. This
-raises one R4 alert, Medium.
+**Example:** tariq makes 8 data_request events between 09:25:00 and 09:25:49 (49 seconds). This raises one R4 alert, Medium.
 
 **Test cases:**
 | Case | Expected |
@@ -210,8 +202,7 @@ reach, which can mean probing for permissions.
    first time is 120 seconds or less, raise one alert.
 4. If the denials continue, keep them in the same alert.
 
-**Example:** kamran has 3 access_denied events within 90 seconds. This
-raises one R5 alert, Medium.
+**Example:** guest has 5 access_denied events between 09:30:00 and 09:30:40 (40 seconds). This raises one R5 alert, Medium.
 
 **Test cases:**
 | Case | Expected |
