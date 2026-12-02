@@ -15,4 +15,6 @@ Columns: source, author or organisation, version or date, URL, access date, key 
 
 ## Faizullah's sources (detection rules and evaluation)
 
-(To be added by Faizullah.)
+| Source | Author / organisation | Version or date | URL | Access date | Key points | How it relates to this project | Limits |
+|---|---|---|---|---|---|---|---|
+| NIST SP 800-92, Guide to Computer Security Log Management | Karen Kent,Murugiah Souppaya |September 2006| https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf | 1 Dec 2026 | Explains why organisations need log management and covers the main stages: generating, analyzing, storing and disposing of logs. It recommends clear policies and priorities for log management and describes challenges, such as having more log data than people can analyze. | Supports the basic idea behind this project: logs are only useful if the important events are picked out and reviewed. The rules in `rules.md` and the severity levels follow this idea by selecting suspicious patterns and ordering alerts by importance. | A high-level guide from 2006 written for organisations. It gives no thresholds, rule definitions or log formats. This project is a small prototype tested on synthetic logs, so those decisions were made and justified in the project. A Rev. 1 draft (October 2023) exists but was not final when accessed. |
