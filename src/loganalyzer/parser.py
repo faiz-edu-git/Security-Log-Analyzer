@@ -2,10 +2,11 @@
 
 Step 1: read the CSV file and keep the original line number of every row.
 Step 2: convert timestamps to datetime.
-Validation (IPs, required fields) is added in the next steps.
+Step 3: validate required fields and the IP, and build normalized events.
 """
 
 import csv
+import ipaddress
 import sys
 from datetime import datetime
 
@@ -26,6 +27,42 @@ def parse_timestamp(text):
         except ValueError:
             pass
     raise ValueError(f"invalid timestamp '{text}'")
+
+
+def validate_ip(text):
+    """Return the IPv4 address text if valid, else raise ValueError."""
+    try:
+        return str(ipaddress.IPv4Address(text))
+    except ValueError:
+        raise ValueError(f"invalid IPv4 address '{text}'")
+
+
+def make_event(line_no, fields):
+    """Validate one row (6 fields) and return a normalized event dict.
+
+    Raises ValueError with the reason if the row must be rejected.
+    """
+    timestamp, source, event_type, username, source_ip, message = (
+        f.strip() for f in fields
+    )
+    for name, value in (
+        ("timestamp", timestamp),
+        ("source", source),
+        ("event_type", event_type),
+        ("username", username),
+        ("source_ip", source_ip),
+    ):
+        if not value:
+            raise ValueError(f"missing required field '{name}'")
+    return {
+        "raw_line_no": line_no,
+        "timestamp": parse_timestamp(timestamp),
+        "source": source,
+        "event_type": event_type.lower(),
+        "username": username,
+        "source_ip": validate_ip(source_ip),
+        "message": message or None,
+    }
 
 
 def read_csv_rows(path):
@@ -66,12 +103,14 @@ if __name__ == "__main__":
         print(f"  line {line_no}: {reason}")
     print("first row:", rows[0])
 
-    # Step 2 check: try to convert the timestamp of every row.
-    good = 0
+    # Step 3 check: validate every row and build the events.
+    events = []
     for line_no, fields in rows:
         try:
-            parse_timestamp(fields[0])
-            good += 1
+            events.append(make_event(line_no, fields))
         except ValueError as e:
+            errors.append((line_no, str(e)))
             print(f"  line {line_no}: {e}")
-    print(f"valid timestamps: {good} of {len(rows)}")
+    print(f"accepted events: {len(events)}")
+    print(f"total rejected: {len(errors)}")
+    print("first event:", events[0])
