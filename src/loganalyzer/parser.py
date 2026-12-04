@@ -3,6 +3,8 @@
 Step 1: read the CSV file and keep the original line number of every row.
 Step 2: convert timestamps to datetime.
 Step 3: validate required fields and the IP, and build normalized events.
+Step 4: parse_csv() combines everything: events sorted by time, an error
+report with line numbers, and counts of lines read, accepted and rejected.
 """
 
 import csv
@@ -94,23 +96,49 @@ def read_csv_rows(path):
     return rows, errors
 
 
-if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else "docs/sample_logs.csv"
-    rows, errors = read_csv_rows(path)
-    print(f"rows with 6 columns: {len(rows)}")
-    print(f"rejected rows: {len(errors)}")
-    for line_no, reason in errors:
-        print(f"  line {line_no}: {reason}")
-    print("first row:", rows[0])
+def parse_csv(path):
+    """Parse a CSV log file.
 
-    # Step 3 check: validate every row and build the events.
+    Returns (events, errors, stats):
+      events - normalized events, sorted by timestamp
+      errors - list of (line_no, reason) for every rejected line, by line number
+      stats  - dict with 'read', 'accepted' and 'rejected' counts
+    """
+    rows, errors = read_csv_rows(path)
+    lines_read = len(rows) + len(errors)  # every data line, good or bad
     events = []
     for line_no, fields in rows:
         try:
             events.append(make_event(line_no, fields))
         except ValueError as e:
             errors.append((line_no, str(e)))
-            print(f"  line {line_no}: {e}")
-    print(f"accepted events: {len(events)}")
-    print(f"total rejected: {len(errors)}")
-    print("first event:", events[0])
+    events.sort(key=lambda event: event["timestamp"])
+    errors.sort()
+    stats = {
+        "read": lines_read,
+        "accepted": len(events),
+        "rejected": len(errors),
+    }
+    return events, errors, stats
+
+
+def print_error_report(errors, stats):
+    """Print the counts and every rejected line with its reason."""
+    print(f"Lines read: {stats['read']}")
+    print(f"Accepted:   {stats['accepted']}")
+    print(f"Rejected:   {stats['rejected']}")
+    for line_no, reason in errors:
+        print(f"  line {line_no}: {reason}")
+
+
+if __name__ == "__main__":
+    path = sys.argv[1] if len(sys.argv) > 1 else "docs/sample_logs.csv"
+    events, errors, stats = parse_csv(path)
+    print_error_report(errors, stats)
+    print("first event:", events[0]["timestamp"], events[0]["username"])
+    print("last event: ", events[-1]["timestamp"], events[-1]["username"])
+    in_order = all(
+        events[i]["timestamp"] <= events[i + 1]["timestamp"]
+        for i in range(len(events) - 1)
+    )
+    print("sorted by time:", in_order)
