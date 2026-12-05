@@ -5,14 +5,18 @@ Step 2: convert timestamps to datetime.
 Step 3: validate required fields and the IP, and build normalized events.
 Step 4: parse_csv() combines everything: events sorted by time, an error
 report with line numbers, and counts of lines read, accepted and rejected.
+Step 5: JSON input (a list of objects) and parse_file(), which picks the
+reader from the file extension. Bad JSON stops with a clear message.
 """
 
 import csv
 import ipaddress
+import json
 import sys
 from datetime import datetime
 
 EXPECTED_COLUMNS = 6
+FIELD_NAMES = ("timestamp", "source", "event_type", "username", "source_ip", "message")
 TIMESTAMP_FORMATS = ("%Y-%m-%d %H:%M:%S", "%d/%m/%Y %H:%M:%S")
 
 
@@ -96,15 +100,11 @@ def read_csv_rows(path):
     return rows, errors
 
 
-def parse_csv(path):
-    """Parse a CSV log file.
+def build_events(rows, errors):
+    """Turn (line_no, fields) rows into sorted events and an error report.
 
-    Returns (events, errors, stats):
-      events - normalized events, sorted by timestamp
-      errors - list of (line_no, reason) for every rejected line, by line number
-      stats  - dict with 'read', 'accepted' and 'rejected' counts
+    errors already holds the rows rejected earlier. Returns (events, errors, stats).
     """
-    rows, errors = read_csv_rows(path)
     lines_read = len(rows) + len(errors)  # every data line, good or bad
     events = []
     for line_no, fields in rows:
@@ -122,6 +122,67 @@ def parse_csv(path):
     return events, errors, stats
 
 
+def parse_csv(path):
+    """Parse a CSV log file.
+
+    Returns (events, errors, stats):
+      events - normalized events, sorted by timestamp
+      errors - list of (line_no, reason) for every rejected line, by line number
+      stats  - dict with 'read', 'accepted' and 'rejected' counts
+    """
+    rows, errors = read_csv_rows(path)
+    return build_events(rows, errors)
+
+
+def read_json_rows(path):
+    """Read a JSON log file: a list of objects with the six log fields.
+
+    The record number (1 = first record) is used as the line number.
+    Returns (rows, errors) like read_csv_rows. A file that is not valid JSON,
+    or is not a list, stops the program with a clear message.
+    """
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (FileNotFoundError, PermissionError, UnicodeDecodeError) as e:
+        raise SystemExit(f"Cannot read input file '{path}': {e}")
+    except json.JSONDecodeError as e:
+        raise SystemExit(
+            f"Invalid JSON in '{path}': {e.msg} (line {e.lineno}, column {e.colno})"
+        )
+    if not isinstance(data, list):
+        raise SystemExit(f"Invalid JSON in '{path}': expected a list of records")
+
+    rows = []
+    errors = []
+    for record_no, record in enumerate(data, start=1):
+        if not isinstance(record, dict):
+            errors.append((record_no, "record is not an object"))
+            continue
+        fields = []
+        for name in FIELD_NAMES:
+            value = record.get(name)
+            fields.append("" if value is None else str(value))
+        rows.append((record_no, fields))
+    return rows, errors
+
+
+def parse_json(path):
+    """Parse a JSON log file. Returns (events, errors, stats) like parse_csv."""
+    rows, errors = read_json_rows(path)
+    return build_events(rows, errors)
+
+
+def parse_file(path):
+    """Parse a .csv or .json log file, chosen by the file extension."""
+    lower = path.lower()
+    if lower.endswith(".csv"):
+        return parse_csv(path)
+    if lower.endswith(".json"):
+        return parse_json(path)
+    raise SystemExit(f"Unsupported file type '{path}': use a .csv or .json file")
+
+
 def print_error_report(errors, stats):
     """Print the counts and every rejected line with its reason."""
     print(f"Lines read: {stats['read']}")
@@ -133,7 +194,7 @@ def print_error_report(errors, stats):
 
 if __name__ == "__main__":
     path = sys.argv[1] if len(sys.argv) > 1 else "docs/sample_logs.csv"
-    events, errors, stats = parse_csv(path)
+    events, errors, stats = parse_file(path)
     print_error_report(errors, stats)
     print("first event:", events[0]["timestamp"], events[0]["username"])
     print("last event: ", events[-1]["timestamp"], events[-1]["username"])

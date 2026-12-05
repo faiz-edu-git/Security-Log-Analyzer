@@ -22,6 +22,7 @@ The normalized output format of each event is described in `event_format.md`. Th
 Allowed `source` values: `auth-server`, `web-portal`, `file-server`, `iam-service`, `api-gateway`. Other values are accepted and stored (the rules do not depend on `source`).
 
 **Missing fields:** if any required field (1 to 5) is missing or empty, the line is rejected. Only `message` may be empty, and it is then stored as an empty value (`None`).
+**JSON input:** a `.json` file must contain a list of records. Each record is an object with the same six field names as the CSV header. The same validation rules apply. The record number (1 for the first record) is used as `raw_line_no`. A file that is not valid JSON, or is not a list, is not processed, and the program stops with a clear message. A record that is not an object is rejected and reported.
 
 ## 2. Event types
 
