@@ -92,3 +92,40 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - Test plan for the rules, and a review of the parser pull request (Faizullah).
 - parser.py: read the CSV, convert both timestamp formats to datetime, validate IPs and required fields, report rejected lines, sort by time, handle JSON input (Alishba).
 - Parser tests and config_sample.json. Open the parser pull request for Faizullah to review (Alishba).
+
+
+## Week 3 (1 to 7 December 2026)
+
+### Work completed
+
+#### Alishba Rafaqat
+
+- Wrote src/loganalyzer/parser.py step by step: read the CSV and keep line numbers (1 Dec), convert both timestamp formats to datetime (2 Dec), validate required fields and IPv4 addresses and build normalized events (3 Dec), add parse_csv with an error report, counts and time sorting (4 Dec), add JSON input and parse_file (5 Dec).
+- Added the JSON input format to docs/data_dictionary.md (5 Dec).
+- Wrote tests/test_parser.py and tests/test_config.py (46 tests passing) and config_sample.json with small thresholds for tests (6 Dec).
+- Opened the parser pull request for Faizullah to review (7 Dec).
+
+#### Faizullah Khan
+
+- (To be added by Faizullah.)
+
+### Decisions
+
+- JSON input is a list of records with the same six fields as the CSV header. The record number is used as raw_line_no.
+- A file that is not valid JSON, or is not a list, stops the program with a clear message. A single bad record is rejected and reported, and the rest of the file is processed.
+- CSV and JSON records go through the same validation function, so both formats give the same results.
+- Events are sorted by timestamp with a stable sort, so events with the same time keep their file order.
+- config_sample.json uses smaller thresholds so the test files can be short.
+
+### Problems and how they were handled
+
+- config_sample.json was first created in the docs folder. It was moved to the repository root, where the tests look for it.
+- pytest was not installed on my computer. It was installed with pip, and the tests are run with python -m pytest.
+- parser.py is already on main, so the pull request does not show it. The PR description asks Faizullah to review the file directly.
+
+### Plan for Week 4 (8 to 14 December)
+
+- storage.py: SQLite tables for events and alerts and a CSV export of alerts, following alert_format.md (Alishba).
+- generate_logs.py and labels.csv for the larger labelled dataset (Alishba).
+- Public sample logs with source, licence and access date recorded (Alishba).
+- Pull request for storage.py for Faizullah to review (Alishba).
