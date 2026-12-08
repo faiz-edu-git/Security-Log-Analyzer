@@ -1,0 +1,7 @@
+{
+  "r1_failed_logins": {"threshold": 3, "window_seconds": 60},
+  "r2_success_after_failures": {"failed_threshold": 3, "window_seconds": 60, "success_within_seconds": 60},
+  "r3_privilege_change": {"enabled": true},
+  "r4_request_burst": {"threshold": 5, "window_seconds": 30},
+  "r5_access_denied": {"threshold": 2, "window_seconds": 60}
+}
