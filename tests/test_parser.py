@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from loganalyzer.parser import (
+    ParserError,
     make_event,
     parse_csv,
     parse_file,
@@ -151,7 +152,7 @@ def test_csv_counts_add_up(tmp_path):
 
 
 def test_csv_missing_file_stops_with_clear_message(tmp_path):
-    with pytest.raises(SystemExit) as info:
+    with pytest.raises(ParserError) as info:
         parse_csv(str(tmp_path / "nofile.csv"))
     assert "Cannot read input file" in str(info.value)
 
@@ -213,14 +214,14 @@ def test_json_bad_records_are_rejected_not_fatal(tmp_path):
 
 def test_json_invalid_syntax_stops_with_clear_message(tmp_path):
     path = write(tmp_path, "bad.json", '[ {"timestamp": ')
-    with pytest.raises(SystemExit) as info:
+    with pytest.raises(ParserError) as info:
         parse_json(path)
     assert "Invalid JSON" in str(info.value)
 
 
 def test_json_not_a_list_stops_with_clear_message(tmp_path):
     path = write(tmp_path, "obj.json", '{"a": 1}')
-    with pytest.raises(SystemExit) as info:
+    with pytest.raises(ParserError) as info:
         parse_json(path)
     assert "expected a list" in str(info.value)
 
@@ -236,6 +237,6 @@ def test_parse_file_chooses_reader_by_extension(tmp_path):
 
 def test_parse_file_unsupported_extension(tmp_path):
     path = write(tmp_path, "a.txt", "x")
-    with pytest.raises(SystemExit) as info:
+    with pytest.raises(ParserError) as info:
         parse_file(path)
     assert "Unsupported file type" in str(info.value)

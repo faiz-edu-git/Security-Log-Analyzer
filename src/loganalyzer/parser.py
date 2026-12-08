@@ -20,6 +20,10 @@ FIELD_NAMES = ("timestamp", "source", "event_type", "username", "source_ip", "me
 TIMESTAMP_FORMATS = ("%Y-%m-%d %H:%M:%S", "%d/%m/%Y %H:%M:%S")
 
 
+class ParserError(Exception):
+    """The input file cannot be processed at all (missing, unreadable, bad JSON)."""
+
+
 def parse_timestamp(text):
     """Convert a timestamp string to a datetime.
 
@@ -96,7 +100,7 @@ def read_csv_rows(path):
                 else:
                     rows.append((line_no, fields))
     except (FileNotFoundError, PermissionError, UnicodeDecodeError) as e:
-        raise SystemExit(f"Cannot read input file '{path}': {e}")
+        raise ParserError(f"Cannot read input file '{path}': {e}")
     return rows, errors
 
 
@@ -139,19 +143,19 @@ def read_json_rows(path):
 
     The record number (1 = first record) is used as the line number.
     Returns (rows, errors) like read_csv_rows. A file that is not valid JSON,
-    or is not a list, stops the program with a clear message.
+    or is not a list, raises ParserError with a clear message.
     """
     try:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
     except (FileNotFoundError, PermissionError, UnicodeDecodeError) as e:
-        raise SystemExit(f"Cannot read input file '{path}': {e}")
+        raise ParserError(f"Cannot read input file '{path}': {e}")
     except json.JSONDecodeError as e:
-        raise SystemExit(
+        raise ParserError(
             f"Invalid JSON in '{path}': {e.msg} (line {e.lineno}, column {e.colno})"
         )
     if not isinstance(data, list):
-        raise SystemExit(f"Invalid JSON in '{path}': expected a list of records")
+        raise ParserError(f"Invalid JSON in '{path}': expected a list of records")
 
     rows = []
     errors = []
@@ -180,7 +184,7 @@ def parse_file(path):
         return parse_csv(path)
     if lower.endswith(".json"):
         return parse_json(path)
-    raise SystemExit(f"Unsupported file type '{path}': use a .csv or .json file")
+    raise ParserError(f"Unsupported file type '{path}': use a .csv or .json file")
 
 
 def print_error_report(errors, stats):
@@ -194,7 +198,11 @@ def print_error_report(errors, stats):
 
 if __name__ == "__main__":
     path = sys.argv[1] if len(sys.argv) > 1 else "docs/sample_logs.csv"
-    events, errors, stats = parse_file(path)
+    try:
+        events, errors, stats = parse_file(path)
+    except ParserError as e:
+        print(f"Error: {e}")
+        sys.exit(1)
     print_error_report(errors, stats)
     print("first event:", events[0]["timestamp"], events[0]["username"])
     print("last event: ", events[-1]["timestamp"], events[-1]["username"])
