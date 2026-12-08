@@ -24,8 +24,8 @@ Rules never read the message text.
 3. For each username, put the events in time order.
 4. Look at every run of 5 events in a row. If the last time minus the
    first time is 120 seconds or less, raise one alert.
-5. If the failures continue (6, 7, 8 in the same burst), keep them in the
-   same alert instead of raising a new one each time.
+5. If the failures continue (6, 7, 8 in the same burst), keep them in the same alert instead of raising a new one each time.
+A burst keeps adding events while they are within the window of its first event.
 
 **Example:** sara has 5 login_failed events between 09:15:00 and 09:16:00 (60 seconds). This raises one R1 alert, Medium.
 
