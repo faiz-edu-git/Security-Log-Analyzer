@@ -38,7 +38,8 @@ source_ip (text).
 - Saving: one row per alert. The evidence list is saved as JSON text in
   a single column (storage decides the details).
 - raw_line_no is the line number in the input file, counting the header as line 1.
-
+- raw_line_no is the line number in a CSV file (the header is line 1).
+  For JSON input it is the record number (1 = the first record).
 ## Example (R1 for sara)
 
     {
