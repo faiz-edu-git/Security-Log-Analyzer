@@ -107,7 +107,12 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 
 #### Faizullah Khan
 
-- (To be added by Faizullah.)
+- Wrote the literature matrix rows for NIST SP 800-92, the OWASP Logging Cheat Sheet, MITRE ATT&CK T1110 and the Google ML Crash Course metrics page (2 and 3 Dec).
+- Wrote a datetime practice script (3 Dec).
+- Created src/loganalyzer/alerts.py with the Alert class and the alert ID helper (4 Dec).
+- Added Alert.to_dict with text timestamps, pytest.ini and tests/test_alerts.py, 5 tests passing (5 Dec).
+- Wrote docs/test_plan_rules.md with the planned tests for R1 to R5 (6 Dec).
+- Reviewed Alishba's parser pull request, ran her tests and left comments (7 Dec).
 
 ### Decisions
 
@@ -116,6 +121,8 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - CSV and JSON records go through the same validation function, so both formats give the same results.
 - Events are sorted by timestamp with a stable sort, so events with the same time keep their file order.
 - config_sample.json uses smaller thresholds so the test files can be short.
+- format_timestamp in alerts.py is the single place that defines the text timestamp format.
+- Pull requests are used only for handoffs (parser, storage, rules, engine). Everything else goes straight to main.
 
 ### Problems and how they were handled
 
