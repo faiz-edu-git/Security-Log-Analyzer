@@ -11,14 +11,14 @@ Boundary (at or next to a threshold or window edge).
 
 | ID | Case | Expected | Type | Status |
 |---|---|---|---|---|
-| T-R1-01 | 4 failures within 120 s | no alert | Boundary (below) | Planned |
-| T-R1-02 | 5 failures within 120 s | one alert, Medium | Boundary (at) | Planned |
-| T-R1-03 | 6 failures within 120 s | one alert (same burst) | Boundary (above) | Planned |
-| T-R1-04 | 5 failures, first to last exactly 120 s | one alert | Boundary (window edge) | Planned |
-| T-R1-05 | 5 failures, first to last 121 s | no alert | Boundary (window edge) | Planned |
-| T-R1-06 | 5 failures spread over 10 minutes | no alert | Negative | Planned |
-| T-R1-07 | 3 failures for one user and 2 for another within 120 s | no alert | Negative | Planned |
-| T-R1-08 | 4 failures and 1 login_success within 120 s | no alert (success not counted) | Negative | Planned |
+| T-R1-01 | 4 failures within 120 s | no alert | Boundary (below) | Done |
+| T-R1-02 | 5 failures within 120 s | one alert, Medium | Boundary (at) | Done |
+| T-R1-03 | 6 failures within 120 s | one alert (same burst) | Boundary (above) | Done |
+| T-R1-04 | 5 failures, first to last exactly 120 s | one alert | Boundary (window edge) | Done |
+| T-R1-05 | 5 failures, first to last 121 s | no alert | Boundary (window edge) | Done |
+| T-R1-06 | 5 failures spread over 10 minutes | no alert | Negative | Done |
+| T-R1-07 | 3 failures for one user and 2 for another within 120 s | no alert | Negative | Done |
+| T-R1-08 | 4 failures and 1 login_success within 120 s | no alert (success not counted) | Negative | Done |
 
 ## R2: Success after repeated failures
 

@@ -25,8 +25,8 @@ source_ip (text).
 - Timestamps are datetime objects inside the program. In alerts, and
   when alerts are saved, they are text in the format YYYY-MM-DD HH:MM:SS.
 - timestamp is the time of the last event that completed the pattern:
-  for R1 the 5th failure, for R2 the success, for R3 the event itself,
-  for R4 the 8th request, for R5 the 3rd denial.
+  for R1 the last failure, for R2 the success, for R3 the event itself,
+  for R4 the last request, for R5 the last denial.
 - alert_id: after all rules have run, the alerts are sorted by
   timestamp, then rule_id, then username, and numbered A-0001, A-0002
   and so on. The same input always gives the same IDs, which the
