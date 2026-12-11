@@ -38,13 +38,13 @@ Boundary (at or next to a threshold or window edge).
 
 | ID | Case | Expected | Type | Status |
 |---|---|---|---|---|
-| T-R3-01 | one privilege_change event | one alert, High | Positive | Planned |
-| T-R3-02 | only login events | no alert | Negative | Planned |
-| T-R3-03 | two privilege_change events, different usernames | two alerts | Positive | Planned |
-| T-R3-04 | two privilege_change events, same username, 5 s apart | two alerts (no grouping) | Positive | Planned |
-| T-R3-05 | privilege_change with an empty message | one alert (message not used) | Positive | Planned |
-| T-R3-06 | login_success by admin, no privilege_change | no alert | Negative | Planned |
-| T-R3-07 | R3 switched off in the config | no alert | Negative | Planned |
+| T-R3-01 | one privilege_change event | one alert, High | Positive | Done |
+| T-R3-02 | only login events | no alert | Negative | Done |
+| T-R3-03 | two privilege_change events, different usernames | two alerts | Positive | Done |
+| T-R3-04 | two privilege_change events, same username, 5 s apart | two alerts (no grouping) | Positive | Done |
+| T-R3-05 | privilege_change with an empty message | one alert (message not used) | Positive | Done |
+| T-R3-06 | login_success by admin, no privilege_change | no alert | Negative | Done |
+| T-R3-07 | R3 switched off in the config | no alert | Negative | Done |
 
 ## R4: Unusual request volume (8 requests in 60 s)
 
