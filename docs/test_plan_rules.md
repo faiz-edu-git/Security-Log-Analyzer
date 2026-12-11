@@ -24,15 +24,15 @@ Boundary (at or next to a threshold or window edge).
 
 | ID | Case | Expected | Type | Status |
 |---|---|---|---|---|
-| T-R2-01 | 5 failures within 120 s, success 30 s after the last | one alert, High | Positive | Planned |
-| T-R2-02 | 4 failures, then success | no alert | Boundary (below) | Planned |
-| T-R2-03 | 5 failures, success exactly 120 s after the last | one alert | Boundary (gap edge) | Planned |
-| T-R2-04 | 5 failures, success 121 s after the last | no alert | Boundary (gap edge) | Planned |
-| T-R2-05 | 5 failures, no success | no R2 alert | Negative | Planned |
-| T-R2-06 | success with no failures before it | no alert | Negative | Planned |
-| T-R2-07 | success before the failures | no alert (order matters) | Negative | Planned |
-| T-R2-08 | 5 failures for user A, success for user B | no alert | Negative | Planned |
-| T-R2-09 | 5 failures spread over 10 minutes, then success | no alert | Negative | Planned |
+| T-R2-01 | 5 failures within 120 s, success 30 s after the last | one alert, High | Positive | Done |
+| T-R2-02 | 4 failures, then success | no alert | Boundary (below) | Done |
+| T-R2-03 | 5 failures, success exactly 120 s after the last | one alert | Boundary (gap edge) | Done |
+| T-R2-04 | 5 failures, success 121 s after the last | no alert | Boundary (gap edge) | Done |
+| T-R2-05 | 5 failures, no success | no R2 alert | Negative | Done |
+| T-R2-06 | success with no failures before it | no alert | Negative | Done |
+| T-R2-07 | success before the failures | no alert (order matters) | Negative | Done |
+| T-R2-08 | 5 failures for user A, success for user B | no alert | Negative | Done |
+| T-R2-09 | 5 failures spread over 10 minutes, then success | no alert | Negative | Done |
 
 ## R3: Privileged account change
 
