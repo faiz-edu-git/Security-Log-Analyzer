@@ -79,6 +79,21 @@ The dataset is labelled by hand before any rule is run, so the labels do not dep
 4. Malformed lines are listed separately with the line number and the reason for rejection.
 
 Precision, Recall, F1 and false positive rate are computed by comparing the alerts produced by the tool with `labels.csv`.
+### Format of `data/labels.csv`
+
+`data/synthetic_logs.csv` and `data/labels.csv` are created by `generate_logs.py` (default seed 42, so the same files can be created again). The labels come from the plan in the generator, not from running the rules.
+
+| Column | Meaning |
+|---|---|
+| `label_id` | L001, L002, ... |
+| `kind` | `alert` (the rule must fire), `no_alert` (the rule must not fire) or `malformed` (the parser must reject the line) |
+| `rule_id` | R1 to R5. `ALL` means no rule may fire for that user. Empty for malformed lines |
+| `username` | the user of the planted pattern. Empty for malformed lines |
+| `evidence_lines` | line numbers in the log file, separated by `;`. The header is line 1. For `malformed` it is the line that must be rejected |
+| `event_count` | how many evidence lines |
+| `note` | the scenario name, or the reason a line is malformed |
+
+Unit of evaluation: one alert per planted burst (alert-level). An alert matches a label when the rule, username and evidence lines are the same. The data is synthetic, so the results show that the rules follow their definitions, not how they would do on real traffic.
 
 ### Expected results for `sample_logs.csv`
 
