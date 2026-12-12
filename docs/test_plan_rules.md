@@ -50,14 +50,14 @@ Boundary (at or next to a threshold or window edge).
 
 | ID | Case | Expected | Type | Status |
 |---|---|---|---|---|
-| T-R4-01 | 7 requests within 60 s | no alert | Boundary (below) | Planned |
-| T-R4-02 | 8 requests within 60 s | one alert, Medium | Boundary (at) | Planned |
-| T-R4-03 | 9 requests within 60 s | one alert (same burst) | Boundary (above) | Planned |
-| T-R4-04 | 8 requests, first to last exactly 60 s | one alert | Boundary (window edge) | Planned |
-| T-R4-05 | 8 requests, first to last 61 s | no alert | Boundary (window edge) | Planned |
-| T-R4-06 | 8 requests spread over 10 minutes | no alert | Negative | Planned |
-| T-R4-07 | 5 requests for one user and 5 for another within 60 s | no alert | Negative | Planned |
-| T-R4-08 | 7 data_request and 1 login_failed within 60 s | no alert | Negative | Planned |
+| T-R4-01 | 7 requests within 60 s | no alert | Boundary (below) | Done |
+| T-R4-02 | 8 requests within 60 s | one alert, Medium | Boundary (at) | Done |
+| T-R4-03 | 9 requests within 60 s | one alert (same burst) | Boundary (above) | Done |
+| T-R4-04 | 8 requests, first to last exactly 60 s | one alert | Boundary (window edge) | Done |
+| T-R4-05 | 8 requests, first to last 61 s | no alert | Boundary (window edge) | Done |
+| T-R4-06 | 8 requests spread over 10 minutes | no alert | Negative | Done |
+| T-R4-07 | 5 requests for one user and 5 for another within 60 s | no alert | Negative | Done |
+| T-R4-08 | 7 data_request and 1 login_failed within 60 s | no alert | Negative | Done |
 
 ## R5: Repeated access denied (3 denials in 120 s)
 
