@@ -222,3 +222,5 @@ __marimo__/
 *.db
 *.sqlite
 demo*
+# Raw downloaded logs (not committed)
+data/raw/
