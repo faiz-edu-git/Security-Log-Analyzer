@@ -63,14 +63,14 @@ Boundary (at or next to a threshold or window edge).
 
 | ID | Case | Expected | Type | Status |
 |---|---|---|---|---|
-| T-R5-01 | 2 denials within 120 s | no alert | Boundary (below) | Planned |
-| T-R5-02 | 3 denials within 120 s | one alert, Medium | Boundary (at) | Planned |
-| T-R5-03 | 4 denials within 120 s | one alert (same burst) | Boundary (above) | Planned |
-| T-R5-04 | 3 denials, first to last exactly 120 s | one alert | Boundary (window edge) | Planned |
-| T-R5-05 | 3 denials, first to last 121 s | no alert | Boundary (window edge) | Planned |
-| T-R5-06 | 3 denials spread over 10 minutes | no alert | Negative | Planned |
-| T-R5-07 | 2 denials for one user and 1 for another within 120 s | no alert | Negative | Planned |
-| T-R5-08 | 2 access_denied and 1 login_failed within 120 s | no alert | Negative | Planned |
+| T-R5-01 | 2 denials within 120 s | no alert | Boundary (below) | Done |
+| T-R5-02 | 3 denials within 120 s | one alert, Medium | Boundary (at) | Done |
+| T-R5-03 | 4 denials within 120 s | one alert (same burst) | Boundary (above) | Done |
+| T-R5-04 | 3 denials, first to last exactly 120 s | one alert | Boundary (window edge) | Done |
+| T-R5-05 | 3 denials, first to last 121 s | no alert | Boundary (window edge) | Done |
+| T-R5-06 | 3 denials spread over 10 minutes | no alert | Negative | Done |
+| T-R5-07 | 2 denials for one user and 1 for another within 120 s | no alert | Negative | Done |
+| T-R5-08 | 2 access_denied and 1 login_failed within 120 s | no alert | Negative | Done |
 
 ## Cases from the labelled sample data (later, with the full pipeline)
 
