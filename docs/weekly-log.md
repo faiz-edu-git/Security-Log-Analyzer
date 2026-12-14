@@ -133,18 +133,18 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - parser.py is already on main, so the pull request does not show it. The PR description asks Faizullah to review the file directly.
 
 ### Plan for Week 4 (8 to 14 December)
-
-- storage.py: SQLite tables for events and alerts and a CSV export of alerts, following alert_format.md (Alishba).
-- generate_logs.py and labels.csv for the larger labelled dataset (Alishba).
-- Public sample logs with source, licence and access date recorded (Alishba).
-- Pull request for storage.py for Faizullah to review (Alishba).
-
 ## Week 4 (8 to 14 December 2026)
 
 ### Work completed
 
 #### Alishba Rafaqat
-(To be filled by Alishba.)
+
+- Changed the parser to raise ParserError instead of ending the program, after Faizullah's review comment, and updated the tests (8 Dec).
+- Wrote src/loganalyzer/storage.py: SQLite tables for events and alerts, save and load events (9 Dec), save and load alerts with the evidence as JSON text, export_alerts_csv, and tests/test_storage.py (10 Dec).
+- Wrote src/loganalyzer/generate_logs.py and data/labels.csv: 526 lines with 28 expected alerts, 22 no-alert cases and 6 malformed lines. The labels are written from the plan, not from running the rules (11 and 12 Dec).
+- Added the labels.csv format to docs/data_dictionary.md (12 Dec).
+- Converted the Loghub OpenSSH sample to our format with anonymized IPs and usernames, wrote src/loganalyzer/convert_loghub.py, tests and docs/data_sources.md with source, licence and access date (13 Dec).
+- Opened the storage pull request for Faizullah to review (14 Dec).
 
 #### Faizullah Khan
 
@@ -158,14 +158,24 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - A burst starts at its first event and keeps adding events while they are within the window of that first event. One alert per burst.
 - An alert's timestamp and IP come from the last event of the burst (for R2, the success).
 - Every rule has the same interface: run(events, settings) returns a list of Alert objects. The engine numbers the alerts.
+- SQLite is the primary storage. Alerts can also be exported to CSV with export_alerts_csv(conn, path).
+- init_db drops and recreates the tables, so one database file is one run.
+- The labels are written from the plan and not from the rule output, so the rules can be tested against them. An alert matches a label when the rule, username and evidence lines are the same.
+- The raw Loghub log is not committed. Only the converted copy with replaced IPs and usernames is in the repository.
 
 ### Problems and how they were handled
 
 - R2 was pushed one day late (11 Dec instead of 10 Dec). Caught up by 13 Dec.
+- The test database files (demo.db) appeared in the project folder. They were added to .gitignore and are not committed.
+- The Loghub converter missed one username that had a leading space. The regular expression was fixed and a test was added.
+- Loghub says its logs are not sanitized, so the converter replaces IPs and personal-looking usernames before the sample is stored.
+- On the Loghub sample, R1 raises several alerts for the same username (root) from different IPs, because the rules group by username and not by host. This is noted for the limitations chapter.
 
 ### Plan for Week 5 (15 to 21 December)
 
 - engine.py with run_all_rules, and summarize_alerts (Faizullah).
 - Pair session to connect the engine in main.py (both).
 - Fix mismatches, run the rules on the synthetic data, record defects (Faizullah).
-
+- main.py: command line with --input and --config, error messages and summary (Alishba).
+- benchmark.py on a file of about 10,000 lines (Alishba).
+- Check the CSV export of alerts together with Faizullah (both).
