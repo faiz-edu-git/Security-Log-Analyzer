@@ -59,7 +59,9 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - Added four sources to docs/literature_matrix.md: NIST SP 800-61 Rev. 3, Python datetime, Python csv, SQLite date and time functions (28 Nov).
 - Wrote src/loganalyzer/config.py, which loads config.json and checks every value (29 Nov).
 - Checked the D2 package: design, threat model, rule specifications, alert format and config are all in the repository and the thresholds and severity levels match (1 Dec).
+
 #### Faizullah Khan
+
 - Wrote the rule specifications for R1 to R5 in docs/rules.md: conditions, steps, examples, test cases and limitations (25 to 27 Nov).
 - Confirmed the thresholds with Alishba, who aligned config.json (27 Nov).
 - Wrote the severity levels with reasons (28 Nov).
@@ -136,3 +138,34 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - generate_logs.py and labels.csv for the larger labelled dataset (Alishba).
 - Public sample logs with source, licence and access date recorded (Alishba).
 - Pull request for storage.py for Faizullah to review (Alishba).
+
+## Week 4 (8 to 14 December 2026)
+
+### Work completed
+
+#### Alishba Rafaqat
+(To be filled by Alishba.)
+
+#### Faizullah Khan
+
+- Wrote the time-window helper find_bursts with 11 tests (8 Dec).
+- Wrote rules R1 to R5 with unit tests (9 to 13 Dec) and marked all rule tests done in the test plan.
+- Opened the rules pull request with docs/rules_overview.md for the integration (14 Dec).
+- Reviewed Alishba's storage module and tests (14 Dec).
+
+### Decisions
+
+- A burst starts at its first event and keeps adding events while they are within the window of that first event. One alert per burst.
+- An alert's timestamp and IP come from the last event of the burst (for R2, the success).
+- Every rule has the same interface: run(events, settings) returns a list of Alert objects. The engine numbers the alerts.
+
+### Problems and how they were handled
+
+- R2 was pushed one day late (11 Dec instead of 10 Dec). Caught up by 13 Dec.
+
+### Plan for Week 5 (15 to 21 December)
+
+- engine.py with run_all_rules, and summarize_alerts (Faizullah).
+- Pair session to connect the engine in main.py (both).
+- Fix mismatches, run the rules on the synthetic data, record defects (Faizullah).
+
