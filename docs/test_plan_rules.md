@@ -89,8 +89,8 @@ Boundary (at or next to a threshold or window edge).
 | ID | Case | Expected | Status |
 |---|---|---|---|
 | T-AL-01 to 05 | alert ID, text timestamps, evidence fields, bad severity | as in tests/test_alerts.py | Done |
-| T-ENG-01 | engine sorts alerts and numbers them A-0001, A-0002... | IDs in order | Planned |
-| T-ENG-02 | same input run twice | identical alerts and IDs | Planned |
+| T-ENG-01 | engine sorts alerts and numbers them A-0001, A-0002... | IDs in order | Done |
+| T-ENG-02 | same input run twice | identical alerts and IDs | Done |
 | T-EVAL-01 | evaluate.py counts TP, FP, FN, TN | matches hand count | Planned |
 | T-EVAL-02 | a metric with a zero denominator | reported as "not applicable" | Planned |
 | T-WIN-01 to 11 | find_bursts: below, at, above threshold, window edges, spread out, two bursts, unsorted input, no growth past the window | as in tests/test_windows.py | Done |
