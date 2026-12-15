@@ -65,8 +65,7 @@ Reading the diagram: the parser is the only part that touches the raw file. Ever
 - A bad input file (missing, unreadable, invalid JSON) stops the program with a clear message instead of a crash.
 
 ## 6. Storage
-
-SQLite database with two tables, `events` and `alerts`. Alerts can also be exported to CSV. Each alert refers to its events through their `raw_line_no`, so an analyst can go from an alert back to the original lines.
+SQLite database (one file per run) with two tables, `events` and `alerts`. `init_db` drops and recreates both tables, so running the tool twice on the same input gives the same result. The `events` table has the seven fields of the normalized event (`raw_line_no`, `timestamp`, `source`, `event_type`, `username`, `source_ip` and `message`). Timestamps are stored as text in the form `YYYY-MM-DD HH:MM:SS` because SQLite has no date type, and they are converted back to datetime when the events are loaded. The `alerts` table follows `alert_format.md`: `alert_id` (primary key), `rule_id`, `rule_name`, `severity`, `timestamp`, `username`, `source_ip`, `event_count`, `reason` and `evidence`. The evidence list is stored as JSON text in one column. Values are passed to SQL with `?` placeholders and never joined into the SQL text, so hostile input in a log line cannot change the query. Saving uses one transaction, so a failed save leaves no partly written data. `export_alerts_csv(conn, path)` writes the saved alerts to a CSV file, one row per alert, with the evidence as JSON text. Each alert refers to its events through their `raw_line_no`, so an analyst can go from an alert back to the original lines. Errors raise `StorageError`, in the same way as `ParserError` and `ConfigError`.
 
 ## 7. Rules and alerts
 
