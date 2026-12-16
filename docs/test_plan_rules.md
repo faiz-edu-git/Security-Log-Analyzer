@@ -94,3 +94,4 @@ Boundary (at or next to a threshold or window edge).
 | T-EVAL-01 | evaluate.py counts TP, FP, FN, TN | matches hand count | Planned |
 | T-EVAL-02 | a metric with a zero denominator | reported as "not applicable" | Planned |
 | T-WIN-01 to 11 | find_bursts: below, at, above threshold, window edges, spread out, two bursts, unsorted input, no growth past the window | as in tests/test_windows.py | Done |
+| T-SUM-01 to 03 + data | summarize_alerts: zero counts, counts per rule and severity, fixed order, counts on the synthetic data | as in tests/test_summary.py | Done |
