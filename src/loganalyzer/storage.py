@@ -116,14 +116,20 @@ def load_events(conn):
         in cursor
     ]
 
-
 def save_alerts(conn, alerts):
     """Save alerts given as dicts in the format of alert_format.md.
 
     This is what Alert.to_dict() returns: timestamps are already text and
     evidence is a list. Evidence is stored as JSON text in one column.
+    Every alert must already have an alert_id (the engine numbers them).
     Returns how many alerts were saved.
     """
+    for alert in alerts:
+        if not alert.get("alert_id"):
+            raise StorageError(
+                "Cannot save alerts: an alert has no alert_id. "
+                "The alerts must be numbered (A-0001, A-0002 ...) before they are saved."
+            )
     rows = [
         tuple(
             json.dumps(alert[name]) if name == "evidence" else alert[name]
@@ -141,7 +147,6 @@ def save_alerts(conn, alerts):
     except sqlite3.Error as e:
         raise StorageError(f"Cannot save alerts: {e}")
     return len(rows)
-
 
 def load_alerts(conn):
     """Read the alerts back as dicts (evidence is a list again), by alert_id."""

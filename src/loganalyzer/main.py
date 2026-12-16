@@ -69,7 +69,9 @@ def run(args):
     print_error_report(errors, stats)
 
     alerts = run_all_rules(events, config)
-
+    if os.path.exists(args.db):
+         print(f"Warning: {args.db} already exists and will be replaced.", file=sys.stderr)
+        
     conn = init_db(args.db)
     try:
         save_events(conn, events)
