@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 from loganalyzer.alerts import format_timestamp  # noqa: E402
 from loganalyzer.config import ConfigError, load_config  # noqa: E402
-from loganalyzer.engine import run_all_rules  # noqa: E402
+from loganalyzer.engine import run_all_rules, summarize_alerts  # noqa: E402
 from loganalyzer.parser import ParserError, parse_file, print_error_report  # noqa: E402
 from loganalyzer.storage import (  # noqa: E402
     StorageError,
@@ -44,16 +44,13 @@ def build_parser():
 
 
 def print_summary(alerts):
-    """Print the number of alerts by severity and by rule, then every alert."""
-    print(f"Alerts: {len(alerts)}")
-    for severity in ("High", "Medium", "Low"):
-        count = sum(1 for alert in alerts if alert.severity == severity)
+    """Print the counts by severity and by rule, then every alert."""
+    summary = summarize_alerts(alerts)
+    print(f"Alerts: {summary['total']}")
+    for severity, count in summary["by_severity"].items():
         print(f"  {severity}: {count}")
-    by_rule = {}
-    for alert in alerts:
-        by_rule[alert.rule_id] = by_rule.get(alert.rule_id, 0) + 1
-    for rule_id in sorted(by_rule):
-        print(f"  {rule_id}: {by_rule[rule_id]}")
+    for rule_id, count in summary["by_rule"].items():
+        print(f"  {rule_id}: {count}")
     for alert in alerts:
         print(
             f"{alert.alert_id}  {alert.severity:<6}  {alert.rule_id}  "
@@ -69,9 +66,9 @@ def run(args):
     print_error_report(errors, stats)
 
     alerts = run_all_rules(events, config)
+
     if os.path.exists(args.db):
-         print(f"Warning: {args.db} already exists and will be replaced.", file=sys.stderr)
-        
+        print(f"Warning: {args.db} already exists and will be replaced.", file=sys.stderr)
     conn = init_db(args.db)
     try:
         save_events(conn, events)
