@@ -1,5 +1,6 @@
 """Rule engine: runs every rule, then sorts and numbers the alerts."""
 
+from loganalyzer.alerts import SEVERITIES, make_alert_id
 from loganalyzer.alerts import make_alert_id
 from loganalyzer.rules import (
     r1_failed_logins,
@@ -35,3 +36,16 @@ def run_all_rules(events, config):
     for number, alert in enumerate(alerts, start=1):
         alert.alert_id = make_alert_id(number)
     return alerts
+
+def summarize_alerts(alerts):
+    """Count alerts per rule and per severity.
+
+    Returns {"total": n, "by_rule": {"R1": n, ...}, "by_severity": {"High": n, ...}}.
+    Every rule and every severity is listed, also when its count is 0.
+    """
+    by_rule = {rule.RULE_ID: 0 for rule, _ in RULES}
+    by_severity = {severity: 0 for severity in reversed(SEVERITIES)}
+    for alert in alerts:
+        by_rule[alert.rule_id] += 1
+        by_severity[alert.severity] += 1
+    return {"total": len(alerts), "by_rule": by_rule, "by_severity": by_severity}
