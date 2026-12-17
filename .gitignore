@@ -224,3 +224,5 @@ __marimo__/
 demo*
 # Raw downloaded logs (not committed)
 data/raw/
+
+alerts.csv
