@@ -64,7 +64,8 @@ def run(args):
     config = load_config(args.config)
     events, errors, stats = parse_file(args.input)
     print_error_report(errors, stats)
-
+    if stats["read"] == 0:
+        print("Warning: the input file has no log lines, so nothing was checked.", file=sys.stderr)    
     alerts = run_all_rules(events, config)
 
     if os.path.exists(args.db):
