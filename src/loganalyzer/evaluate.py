@@ -81,3 +81,65 @@ def match_alerts(alerts, labels):
 
     missed = list(expected.values())
     return {"matched": matched, "missed": missed, "unexpected": unexpected}
+
+def hits_label(alert, label):
+    """True if an alert is about the same case as a 'no_alert' label.
+
+    Same username, the rule of the label (or any rule when the label says
+    ALL), and at least one evidence line in common.
+    """
+    same_rule = label["rule_id"] in ("ALL", alert["rule_id"])
+    same_user = alert["username"] == label["username"]
+    alert_lines = {row["raw_line_no"] for row in alert["evidence"]}
+    shares_a_line = not label["evidence_lines"] or bool(alert_lines & set(label["evidence_lines"]))
+    return same_rule and same_user and shares_a_line
+
+
+def count_results(alerts, labels, rule_id=None):
+    """Count TP, FP, FN and TN.
+
+    TP: alerts that match an 'alert' label.
+    FP: alerts that match no label (every such alert counts once).
+    FN: 'alert' labels without a matching alert.
+    TN: 'no_alert' labels that no alert is about.
+    With rule_id, only the alerts of that rule and the labels of that rule
+    (plus the labels for ALL rules) are counted.
+    """
+    if rule_id is not None:
+        alerts = [alert for alert in alerts if alert["rule_id"] == rule_id]
+        labels = [label for label in labels if label["rule_id"] in (rule_id, "ALL")]
+
+    result = match_alerts(alerts, labels)
+    true_negatives = [
+        label
+        for label in labels
+        if label["kind"] == "no_alert"
+        and not any(hits_label(alert, label) for alert in alerts)
+    ]
+    return {
+        "TP": len(result["matched"]),
+        "FP": len(result["unexpected"]),
+        "FN": len(result["missed"]),
+        "TN": len(true_negatives),
+    }
+
+
+def check_rejected(errors, labels):
+    """Compare the lines the parser rejected with the 'malformed' labels.
+
+    `errors` is the list of (line_no, reason) from parse_csv.
+    Returns sorted line numbers: correct (rejected and expected),
+    missed (expected but accepted) and unexpected (rejected but not expected).
+    """
+    expected = {
+        line
+        for label in labels
+        if label["kind"] == "malformed"
+        for line in label["evidence_lines"]
+    }
+    rejected = {line_no for line_no, reason in errors}
+    return {
+        "correct": sorted(expected & rejected),
+        "missed": sorted(expected - rejected),
+        "unexpected": sorted(rejected - expected),
+    }
