@@ -28,8 +28,7 @@ main.py was run on three inputs. Results:
 - Empty input gives a warning, exit code 0.
 
 ## Findings for Chapter 7
-- Loghub sample: 17 R1 alerts (13 for root, 4 for admin) from 11 different
-  IPs, each IP with one username. 4 IPs tried 5 or more usernames
-  (10.20.0.17 tried 28), and some failed logins from those IPs are in no
-  alert. This is the per-username limitation (password spraying) written in rules.md. The sample is
-  unlabelled, so no precision is computed for it.
+- In the Loghub sample, 4 IPs each tried at least 5 different usernames (430 of
+  the 528 failed logins). 87 of these 430 are in no alert, because no username
+  reached the threshold of 5 failures. Overall, 116 of the 528 failed logins are
+  in no alert.
