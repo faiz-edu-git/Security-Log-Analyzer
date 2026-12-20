@@ -97,3 +97,4 @@ Boundary (at or next to a threshold or window edge).
 | T-SUM-01 to 03 + data | summarize_alerts: zero counts, counts per rule and severity, fixed order, counts on the synthetic data | as in tests/test_summary.py | Done |
 | T-EVAL-03 to 14 | evaluate.py: loading labels (errors), alert and label keys, matched, missed and unexpected, duplicate alert, labels 28/28 | as in tests/test_evaluate.py | Done |
 | T-EVAL-15 to 27 | evaluate.py counts: TP, FP, FN, TN, per-rule counts, near-miss hits, duplicate alert, rejected lines check | as in tests/test_evaluate_counts.py | Done |
+| T-EVAL-28 to 39 | evaluate.py: precision, recall, F1, FPR, zero denominators as n/a, report table, evaluate command | as in tests/test_evaluate_metrics.py | Done |
