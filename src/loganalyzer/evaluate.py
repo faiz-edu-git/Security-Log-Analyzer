@@ -1,6 +1,18 @@
 """Evaluation: compare the alerts with the labels (see docs/data_dictionary.md)."""
 
+import argparse
 import csv
+import os
+import sys
+
+# Lets "python src/loganalyzer/evaluate.py" find the loganalyzer package.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from loganalyzer.config import ConfigError, load_config  # noqa: E402
+from loganalyzer.engine import RULES, run_all_rules  # noqa: E402
+from loganalyzer.parser import ParserError, parse_file  # noqa: E402
+
+RULE_IDS = [rule.RULE_ID for rule, _ in RULES]
 
 LABEL_COLUMNS = [
     "label_id", "kind", "rule_id", "username", "evidence_lines", "event_count", "note",
@@ -143,3 +155,121 @@ def check_rejected(errors, labels):
         "missed": sorted(expected - rejected),
         "unexpected": sorted(rejected - expected),
     }
+
+def safe_divide(numerator, denominator):
+    """numerator / denominator, or None (not applicable) when the denominator is 0."""
+    return numerator / denominator if denominator else None
+
+
+def calculate_metrics(counts):
+    """Precision, recall, F1 and false positive rate from TP, FP, FN and TN.
+
+    A metric is None (not applicable) when its denominator is zero.
+    F1 is None when precision or recall is None.
+    """
+    tp, fp, fn, tn = counts["TP"], counts["FP"], counts["FN"], counts["TN"]
+    precision = safe_divide(tp, tp + fp)
+    recall = safe_divide(tp, tp + fn)
+    if precision is None or recall is None:
+        f1 = None
+    else:
+        f1 = safe_divide(2 * precision * recall, precision + recall)
+    return {
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "fpr": safe_divide(fp, fp + tn),
+    }
+
+
+def evaluate(alerts, labels):
+    """Counts and metrics overall and for each rule."""
+    overall = count_results(alerts, labels)
+    report = {
+        "overall": {"counts": overall, "metrics": calculate_metrics(overall)},
+        "by_rule": {},
+    }
+    for rule_id in RULE_IDS:
+        counts = count_results(alerts, labels, rule_id=rule_id)
+        report["by_rule"][rule_id] = {"counts": counts, "metrics": calculate_metrics(counts)}
+    return report
+
+
+def format_metric(value):
+    """0.8 -> '80.0%', None -> 'n/a'."""
+    return "n/a" if value is None else f"{value * 100:.1f}%"
+
+
+def format_report(report):
+    """The results as a text table."""
+    lines = [
+        f"{'':<8}{'TP':>5}{'FP':>5}{'FN':>5}{'TN':>5}"
+        f"{'Precision':>11}{'Recall':>9}{'F1':>8}{'FPR':>8}"
+    ]
+    rows = [("Overall", report["overall"])]
+    rows += [(rule_id, report["by_rule"][rule_id]) for rule_id in report["by_rule"]]
+    for name, part in rows:
+        counts, metrics = part["counts"], part["metrics"]
+        lines.append(
+            f"{name:<8}{counts['TP']:>5}{counts['FP']:>5}{counts['FN']:>5}{counts['TN']:>5}"
+            f"{format_metric(metrics['precision']):>11}{format_metric(metrics['recall']):>9}"
+            f"{format_metric(metrics['f1']):>8}{format_metric(metrics['fpr']):>8}"
+        )
+    lines.append("")
+    lines.append("n/a = not applicable (the denominator is zero).")
+    lines.append(
+        "Per-rule TN counts each label for ALL rules once per rule, "
+        "so the TN column does not add up to the overall TN."
+    )
+    return "\n".join(lines)
+
+
+def format_rejected(rejected):
+    """One or more lines about the malformed lines check."""
+    expected = len(rejected["correct"]) + len(rejected["missed"])
+    lines = [f"Malformed lines: {len(rejected['correct'])} of {expected} expected lines were rejected."]
+    if rejected["missed"]:
+        lines.append(f"Accepted by mistake: lines {rejected['missed']}")
+    if rejected["unexpected"]:
+        lines.append(f"Rejected but not labelled: lines {rejected['unexpected']}")
+    return "\n".join(lines)
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(
+        description="Run the rules on a log file and compare the alerts with the labels."
+    )
+    parser.add_argument("--input", required=True, help="log file (CSV or JSON)")
+    parser.add_argument("--labels", required=True, help="labels.csv")
+    parser.add_argument("--config", default="config.json", help="config file (default: config.json)")
+    parser.add_argument("--output", help="also write the results to this text file")
+    return parser
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    try:
+        events, errors, stats = parse_file(args.input)
+        config = load_config(args.config)
+        labels = load_labels(args.labels)
+    except (ConfigError, ParserError, ValueError, OSError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+
+    alerts = [alert.to_dict() for alert in run_all_rules(events, config)]
+    text = "\n".join([
+        f"Evaluation of {args.input} against {args.labels}",
+        "",
+        format_report(evaluate(alerts, labels)),
+        "",
+        format_rejected(check_rejected(errors, labels)),
+    ])
+    print(text)
+    if args.output:
+        with open(args.output, "w", encoding="utf-8") as file:
+            file.write(text + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
