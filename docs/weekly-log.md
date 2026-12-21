@@ -132,7 +132,6 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - pytest was not installed on my computer. It was installed with pip, and the tests are run with python -m pytest.
 - parser.py is already on main, so the pull request does not show it. The PR description asks Faizullah to review the file directly.
 
-### Plan for Week 4 (8 to 14 December)
 ## Week 4 (8 to 14 December 2026)
 
 ### Work completed
@@ -179,3 +178,29 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - main.py: command line with --input and --config, error messages and summary (Alishba).
 - benchmark.py on a file of about 10,000 lines (Alishba).
 - Check the CSV export of alerts together with Faizullah (both).
+
+
+## Week 5 (15 to 21 December 2026)
+
+### Work completed
+
+#### Alishba Rafaqat
+(To be filled by Alishba)
+
+### Faizullah Khan
+- Wrote engine.py with run_all_rules and tests (15 Dec) and summarize_alerts with tests (16 Dec).
+- Removed a stray alerts.csv from the repository and wrote docs/integration_notes.md after running the whole pipeline on three inputs (17 Dec).
+- Wrote evaluate.py: loading labels and matching alerts (18 Dec), counting TP, FP, FN and TN and checking the rejected lines (19 Dec), precision, recall, F1 and FPR with the evaluate command (20 Dec).
+
+### Decisions
+- An alert is correct when rule, username and evidence lines match a label. Each unexpected alert is one false positive.
+- A no_alert label is a true negative when no alert is about it (same username, same rule or ALL, and a shared evidence line).
+- A metric with a zero denominator is reported as not applicable (n/a).
+
+### Problems and how they were handled
+- A stray alerts.csv (an export file) was committed by mistake on 16 Dec. It was removed and added to .gitignore.
+
+### Plan for week 6 (22 to 28 December 2026)
+- Final labels, evaluation run with Alishba, code freeze (23 Dec).
+- Threshold sensitivity run and analysis.md (24 and 25 Dec).
+- Chapters 2 and 4 (26 to 28 Dec).
