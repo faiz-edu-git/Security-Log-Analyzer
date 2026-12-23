@@ -76,13 +76,13 @@ Boundary (at or next to a threshold or window edge).
 
 | ID | Case | Expected | Status |
 |---|---|---|---|
-| T-DATA-01 | sara: 5 failures in 60 s, success 30 s after | R1 and R2 alerts | Planned |
-| T-DATA-02 | bilal: 6 failures in 75 s | one R1 alert | Planned |
-| T-DATA-03 | nida: only 4 failures | no alert | Planned |
-| T-DATA-04 | admin: privilege change | one R3 alert | Planned |
-| T-DATA-05 | tariq: 8 requests in 49 s | one R4 alert | Planned |
-| T-DATA-06 | guest: 5 denials in 40 s | one R5 alert | Planned |
-| T-DATA-07 | intern: 3 denials over 130 s | no alert | Planned |
+| T-DATA-01 | sara: 5 failures in 60 s, success 30 s after | R1 and R2 alerts | Done |
+| T-DATA-02 | bilal: 6 failures in 75 s | one R1 alert | Done |
+| T-DATA-03 | nida: only 4 failures | no alert | Done |
+| T-DATA-04 | admin: privilege change | one R3 alert | Done |
+| T-DATA-05 | tariq: 8 requests in 49 s | one R4 alert | Done |
+| T-DATA-06 | guest: 5 denials in 40 s | one R5 alert | Done |
+| T-DATA-07 | intern: 3 denials over 130 s | no alert | Done |
 
 ## Other tests
 
@@ -91,10 +91,11 @@ Boundary (at or next to a threshold or window edge).
 | T-AL-01 to 05 | alert ID, text timestamps, evidence fields, bad severity | as in tests/test_alerts.py | Done |
 | T-ENG-01 | engine sorts alerts and numbers them A-0001, A-0002... | IDs in order | Done |
 | T-ENG-02 | same input run twice | identical alerts and IDs | Done |
-| T-EVAL-01 | evaluate.py counts TP, FP, FN, TN | matches hand count | Planned |
-| T-EVAL-02 | a metric with a zero denominator | reported as "not applicable" | Planned |
+| T-EVAL-01 | evaluate.py counts TP, FP, FN, TN | matches hand count | Done |
+| T-EVAL-02 | a metric with a zero denominator | reported as "not applicable" | Done |
 | T-WIN-01 to 11 | find_bursts: below, at, above threshold, window edges, spread out, two bursts, unsorted input, no growth past the window | as in tests/test_windows.py | Done |
 | T-SUM-01 to 03 + data | summarize_alerts: zero counts, counts per rule and severity, fixed order, counts on the synthetic data | as in tests/test_summary.py | Done |
 | T-EVAL-03 to 14 | evaluate.py: loading labels (errors), alert and label keys, matched, missed and unexpected, duplicate alert, labels 28/28 | as in tests/test_evaluate.py | Done |
 | T-EVAL-15 to 27 | evaluate.py counts: TP, FP, FN, TN, per-rule counts, near-miss hits, duplicate alert, rejected lines check | as in tests/test_evaluate_counts.py | Done |
 | T-EVAL-28 to 39 | evaluate.py: precision, recall, F1, FPR, zero denominators as n/a, report table, evaluate command | as in tests/test_evaluate_metrics.py | Done |
+| T-SENS-01 to 04 | a stricter or looser threshold must show up as false negatives or false positives | as in tests/test_evaluate_sensitivity.py | Done |
