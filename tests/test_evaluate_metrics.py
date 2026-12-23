@@ -103,3 +103,13 @@ def test_cli_03_output_writes_the_results_to_a_file(tmp_path):
     target = tmp_path / "results.txt"
     assert main(["--input", DATA, "--labels", LABELS, "--config", CONFIG, "--output", str(target)]) == 0
     assert "Overall" in target.read_text(encoding="utf-8")
+
+def test_cli_04_output_creates_missing_folders(tmp_path):
+    target = tmp_path / "docs" / "evidence" / "results.txt"
+    assert main(["--input", DATA, "--labels", LABELS, "--config", CONFIG, "--output", str(target)]) == 0
+    assert "Overall" in target.read_text(encoding="utf-8")
+
+
+def test_cli_05_an_output_path_that_cannot_be_written_gives_an_error_and_returns_1(tmp_path, capsys):
+    assert main(["--input", DATA, "--labels", LABELS, "--config", CONFIG, "--output", str(tmp_path)]) == 1
+    assert "Error: cannot write" in capsys.readouterr().err

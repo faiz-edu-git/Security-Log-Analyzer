@@ -266,10 +266,16 @@ def main(argv=None):
     ])
     print(text)
     if args.output:
-        with open(args.output, "w", encoding="utf-8") as file:
-            file.write(text + "\n")
+        try:
+            folder = os.path.dirname(args.output)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            with open(args.output, "w", encoding="utf-8") as file:
+                file.write(text + "\n")
+        except OSError as error:
+            print(f"Error: cannot write {args.output}: {error}", file=sys.stderr)
+            return 1
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
