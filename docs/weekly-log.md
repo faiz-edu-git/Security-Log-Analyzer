@@ -185,7 +185,11 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 ### Work completed
 
 #### Alishba Rafaqat
-(To be filled by Alishba)
+- Added benchmark.py and measured speed on 1,000, 10,000 and 100,000 lines (about 50,000 lines per second on 100,000 lines).
+- Fixed the Loghub numbers in defects.md (L-01).
+- Added integration tests that compare the CLI output with labels.csv.
+- Added a warning for empty input files and updated the README.
+- Prepared demo files for the video and started the Phase 2 video.
 
 ### Faizullah Khan
 - Wrote engine.py with run_all_rules and tests (15 Dec) and summarize_alerts with tests (16 Dec).
