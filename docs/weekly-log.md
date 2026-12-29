@@ -191,7 +191,7 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - Added a warning for empty input files and updated the README.
 - Prepared demo files for the video and started the Phase 2 video.
 
-### Faizullah Khan
+#### Faizullah Khan
 - Wrote engine.py with run_all_rules and tests (15 Dec) and summarize_alerts with tests (16 Dec).
 - Removed a stray alerts.csv from the repository and wrote docs/integration_notes.md after running the whole pipeline on three inputs (17 Dec).
 - Wrote evaluate.py: loading labels and matching alerts (18 Dec), counting TP, FP, FN and TN and checking the rejected lines (19 Dec), precision, recall, F1 and FPR with the evaluate command (20 Dec).
@@ -208,3 +208,30 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 - Final labels, evaluation run with Alishba, code freeze (23 Dec).
 - Threshold sensitivity run and analysis.md (24 and 25 Dec).
 - Chapters 2 and 4 (26 to 28 Dec).
+
+## Week 6 (22 to 28 December 2026)
+
+### Work Completed
+
+#### Alishba Rafaqat
+(To be filled by Alishba).
+
+#### Faizullah Khan
+- Wrote sensitivity tests: a changed threshold must show up as errors (22 Dec).
+- Fixed evaluate --output to create folders and report write errors, saved the evaluation results, closed the test plan, removed the practice folder, code freeze and tag v0.9 (23 Dec).
+- Wrote sensitivity.py: evaluation with one setting changed at a time, results in docs/evidence/sensitivity_results.txt (24 Dec).
+- Wrote docs/analysis.md: why the errors appear and the limits of the evaluation (25 Dec).
+- Wrote the first draft of Chapter 2, the literature review (pushed 28 Dec).
+
+### Decisions 
+- Code freeze on 23 Dec (tag v0.9). After it only bug fixes.
+- The evaluation is judged on whether a changed setting produces errors: every one of the 11 changes does.
+
+### Problems and how they were handled
+- The report started 2 days later than planned (Chapter 2 pushed on 28 Dec instead of 26 Dec). Recovery: one chapter per day until 4 Jan.
+
+### Plan for week 7 (29 Dec to 4 Jan)
+- Chapters 4 to 7 (29 Dec to 1 Jan), slides, viva sheet and statements (2 Jan).
+- Chapter 8 with Alishba and the cross-read (3 Jan).
+- GUI of the project
+- Final run, PDF, tag v1.0 and submit (4 Jan).
