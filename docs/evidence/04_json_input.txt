@@ -1,0 +1,17 @@
+Warning: alerts.db already exists and will be replaced.
+Lines read: 5
+Accepted:   2
+Rejected:   3
+  line 3: missing required field 'username'
+  line 4: invalid IPv4 address '999.1.1.1'
+  line 5: record is not an object
+Alerts: 0
+  High: 0
+  Medium: 0
+  Low: 0
+  R1: 0
+  R2: 0
+  R3: 0
+  R4: 0
+  R5: 0
+Saved to alerts.db

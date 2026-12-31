@@ -1,0 +1,14 @@
+Evaluation of data/synthetic_logs.csv against data/labels.csv
+
+           TP   FP   FN   TN  Precision   Recall      F1     FPR
+Overall    28    0    0   22     100.0%   100.0%  100.0%    0.0%
+R1         14    0    0   10     100.0%   100.0%  100.0%    0.0%
+R2          4    0    0    6     100.0%   100.0%  100.0%    0.0%
+R3          2    0    0    2     100.0%   100.0%  100.0%    0.0%
+R4          4    0    0    6     100.0%   100.0%  100.0%    0.0%
+R5          4    0    0    6     100.0%   100.0%  100.0%    0.0%
+
+n/a = not applicable (the denominator is zero).
+Per-rule TN counts each label for ALL rules once per rule, so the TN column does not add up to the overall TN.
+
+Malformed lines: 6 of 6 expected lines were rejected.

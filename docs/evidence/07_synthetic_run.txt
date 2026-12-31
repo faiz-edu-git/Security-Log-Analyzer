@@ -1,0 +1,48 @@
+Warning: alerts.db already exists and will be replaced.
+Lines read: 526
+Accepted:   520
+Rejected:   6
+  line 28: invalid timestamp 'INVALID_TIMESTAMP'
+  line 187: missing required field 'timestamp'
+  line 276: missing required field 'username'
+  line 282: invalid IPv4 address '999.999.1.1'
+  line 350: missing required field 'event_type'
+  line 412: expected 6 columns, found 4
+Alerts: 28
+  High: 6
+  Medium: 22
+  Low: 0
+  R1: 14
+  R2: 4
+  R3: 2
+  R4: 4
+  R5: 4
+A-0001  Medium  R1  2026-11-15 08:15:11  ayesha  (5 events)
+A-0002  Medium  R1  2026-11-15 08:56:38  bushra  (5 events)
+A-0003  Medium  R5  2026-11-15 09:11:25  laiba  (3 events)
+A-0004  Medium  R4  2026-11-15 11:10:55  jawad  (8 events)
+A-0005  High    R3  2026-11-15 11:43:54  hamza  (1 events)
+A-0006  Medium  R1  2026-11-15 12:04:12  adnan  (6 events)
+A-0007  Medium  R1  2026-11-15 13:05:49  gul  (5 events)
+A-0008  Medium  R5  2026-11-15 13:40:39  junaid  (4 events)
+A-0009  Medium  R1  2026-11-15 13:49:46  babar  (5 events)
+A-0010  Medium  R1  2026-11-15 15:06:49  gul  (5 events)
+A-0011  Medium  R1  2026-11-15 15:50:46  babar  (5 events)
+A-0012  Medium  R5  2026-11-15 15:52:21  khadija  (3 events)
+A-0013  Medium  R1  2026-11-15 16:03:33  waqar  (5 events)
+A-0014  Medium  R1  2026-11-15 16:08:36  farhan  (5 events)
+A-0015  Medium  R1  2026-11-15 16:55:58  emaan  (5 events)
+A-0016  High    R2  2026-11-15 16:57:58  emaan  (6 events)
+A-0017  Medium  R1  2026-11-15 18:01:48  danish  (5 events)
+A-0018  High    R2  2026-11-15 18:02:18  danish  (6 events)
+A-0019  Medium  R4  2026-11-15 18:08:01  imran  (8 events)
+A-0020  Medium  R1  2026-11-15 18:08:43  zoya  (5 events)
+A-0021  High    R2  2026-11-15 18:10:43  zoya  (6 events)
+A-0022  Medium  R4  2026-11-15 20:23:57  hira  (12 events)
+A-0023  Medium  R1  2026-11-15 23:17:27  vaneeza  (6 events)
+A-0024  Medium  R5  2026-11-15 23:22:42  kiran  (4 events)
+A-0025  High    R3  2026-11-15 23:23:12  faisal  (1 events)
+A-0026  Medium  R1  2026-11-16 00:22:18  yasir  (5 events)
+A-0027  High    R2  2026-11-16 00:22:48  yasir  (6 events)
+A-0028  Medium  R4  2026-11-16 03:52:02  iqra  (12 events)
+Saved to alerts.db

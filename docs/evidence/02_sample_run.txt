@@ -1,0 +1,27 @@
+Warning: alerts.db already exists and will be replaced.
+Lines read: 63
+Accepted:   57
+Rejected:   6
+  line 58: invalid timestamp 'INVALID_TIMESTAMP'
+  line 59: missing required field 'username'
+  line 60: invalid IPv4 address '999.999.1.1'
+  line 61: missing required field 'event_type'
+  line 62: missing required field 'timestamp'
+  line 63: expected 6 columns, found 4
+Alerts: 6
+  High: 2
+  Medium: 4
+  Low: 0
+  R1: 2
+  R2: 1
+  R3: 1
+  R4: 1
+  R5: 1
+A-0001  Medium  R1  2026-11-15 09:16:00  sara  (5 events)
+A-0002  High    R2  2026-11-15 09:16:30  sara  (6 events)
+A-0003  High    R3  2026-11-15 09:18:00  admin  (1 events)
+A-0004  Medium  R1  2026-11-15 09:21:15  bilal  (6 events)
+A-0005  Medium  R4  2026-11-15 09:25:49  tariq  (8 events)
+A-0006  Medium  R5  2026-11-15 09:30:40  guest  (5 events)
+Saved to alerts.db
+Alerts exported to demo_alerts.csv

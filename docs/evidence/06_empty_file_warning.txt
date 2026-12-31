@@ -1,0 +1,15 @@
+Warning: the input file has no log lines, so nothing was checked.
+Warning: alerts.db already exists and will be replaced.
+Lines read: 0
+Accepted:   0
+Rejected:   0
+Alerts: 0
+  High: 0
+  Medium: 0
+  Low: 0
+  R1: 0
+  R2: 0
+  R3: 0
+  R4: 0
+  R5: 0
+Saved to alerts.db

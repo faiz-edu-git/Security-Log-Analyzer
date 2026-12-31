@@ -1,0 +1,31 @@
+Warning: alerts.db already exists and will be replaced.
+Lines read: 529
+Accepted:   529
+Rejected:   0
+Alerts: 17
+  High: 0
+  Medium: 17
+  Low: 0
+  R1: 17
+  R2: 0
+  R3: 0
+  R4: 0
+  R5: 0
+A-0001  Medium  R1  2026-12-10 07:13:56  root  (6 events)
+A-0002  Medium  R1  2026-12-10 07:28:51  root  (24 events)
+A-0003  Medium  R1  2026-12-10 07:34:23  root  (7 events)
+A-0004  Medium  R1  2026-12-10 08:25:50  admin  (11 events)
+A-0005  Medium  R1  2026-12-10 08:39:59  root  (6 events)
+A-0006  Medium  R1  2026-12-10 09:10:19  admin  (8 events)
+A-0007  Medium  R1  2026-12-10 09:12:24  admin  (14 events)
+A-0008  Medium  R1  2026-12-10 09:13:26  root  (12 events)
+A-0009  Medium  R1  2026-12-10 09:15:31  root  (23 events)
+A-0010  Medium  R1  2026-12-10 09:16:55  root  (15 events)
+A-0011  Medium  R1  2026-12-10 10:05:22  root  (5 events)
+A-0012  Medium  R1  2026-12-10 10:14:13  admin  (6 events)
+A-0013  Medium  R1  2026-12-10 10:56:33  root  (51 events)
+A-0014  Medium  R1  2026-12-10 10:58:35  root  (55 events)
+A-0015  Medium  R1  2026-12-10 11:00:36  root  (60 events)
+A-0016  Medium  R1  2026-12-10 11:02:37  root  (59 events)
+A-0017  Medium  R1  2026-12-10 11:04:37  root  (50 events)
+Saved to alerts.db
