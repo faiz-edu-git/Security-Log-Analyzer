@@ -214,7 +214,10 @@ Record of weekly progress, decisions, problems and plans. One entry per week.
 ### Work Completed
 
 #### Alishba Rafaqat
-(To be filled by Alishba).
+- Added tests/test_committed_data.py: the committed dataset and labels must equal the generator output (24 Dec).
+- Tagged v0.9.1 so the tag includes my last commits after the v0.9 code freeze (24 Dec).
+- Prepared the demo files and recorded my clips A1, A2 and A3 for the Phase 2 video, and uploaded them to Google Drive for Faizullah (by 26 Dec).
+- Little repository work between 25 and 28 Dec.
 
 #### Faizullah Khan
 - Wrote sensitivity tests: a changed threshold must show up as errors (22 Dec).
