@@ -16,7 +16,7 @@ The problem this project solves is therefore: read a log file that may contain b
 
 ## 1.3 Objectives
 
-The project has six objectives.
+The project has seven objectives.
 
 1. Read logs from CSV and JSON files, check every line, and reject unusable lines with a reason and a line number instead of stopping.
 2. Detect five suspicious behaviours with five rules (R1 to R5): repeated failed logins, a successful login after failures, a privilege change, a burst of data requests, and repeated access denied.
@@ -24,14 +24,15 @@ The project has six objectives.
 4. Save the events and the alerts in a SQLite database, and export the alerts to a CSV file, with the evidence for each alert.
 5. Test the program at several levels (unit, integration, edge cases) and measure its speed.
 6. Evaluate the rules against labelled data with true positives, false positives, false negatives, true negatives, precision, recall, F1 and false positive rate, and report the limits of the result.
+7. Offer the same functions in a graphical window (Tkinter) in addition to the command line. This objective was added at the end of the project, at the request of the course teacher.
 
 ## 1.4 Solution overview
 
-The tool is a command-line program written in Python. It uses only the standard library, and `pytest` is needed only to run the tests. The data flows in one direction:
+The tool is a Python program with a command-line interface and a graphical interface (Tkinter). It uses only the standard library, and `pytest` is needed only to run the tests. The data flows in one direction:
 
 log file -> parser -> events -> rule engine (R1 to R5) -> alerts -> SQLite database and CSV export
 
-The parser reads the file, validates each line and produces normalised events. The rule engine groups the events by user and applies the five rules. Each alert gets a number (A-0001, A-0002, and so on), a rule, a severity (High or Medium) and the lines that caused it. Rules R2 and R3 are High because they suggest a possible compromise or privilege abuse; R1, R4 and R5 are Medium. Storage saves the events and alerts. The rules never read the free-text message of a log line, only the timestamp, event type, username and IP address, so a line cannot trigger or hide an alert by what it says. A single command runs the whole pipeline and prints a summary.
+The parser reads the file, validates each line and produces normalised events. The rule engine groups the events by user and applies the five rules. Each alert gets a number (A-0001, A-0002, and so on), a rule, a severity (High or Medium) and the lines that caused it. Rules R2 and R3 are High because they suggest a possible compromise or privilege abuse; R1, R4 and R5 are Medium. Storage saves the events and alerts. The rules never read the free-text message of a log line, only the timestamp, event type, username and IP address, so a line cannot trigger or hide an alert by what it says. A single command runs the whole pipeline and prints a summary. The graphical interface offers the same steps in a window: the user chooses a file, sees the alerts with their reason and evidence and the rejected lines, saves the results, and runs the evaluation. Both interfaces use the same modules, so they give the same results.
 
 The design is described in Chapter 4, the implementation in Chapter 5, and the detailed behaviour of each rule in `docs/rules.md`.
 
@@ -47,7 +48,7 @@ Three limits are important for reading the results correctly.
 
 ## 1.6 Team and division of work
 
-The project was done by two students. One student wrote the parser, storage, configuration, command line, data generator, labels, benchmark and the tests for these parts. The other wrote the five rules, the alert format, the rule engine, the evaluation program and the tests for these parts. The event format and the weekly log were shared. Progress was recorded in a weekly log and the work was merged through Git, so every change has an author and a date. Each chapter of this report names the module it describes, so that the reader can find the code.
+The project was done by two students. One student wrote the parser, storage, configuration, command line, data generator, labels, benchmark and the tests for these parts. The other wrote the five rules, the alert format, the rule engine, the evaluation program, the graphical interface and the tests for these parts. The event format and the weekly log were shared. Progress was recorded in a weekly log and the work was merged through Git, so every change has an author and a date. Each chapter of this report names the module it describes, so that the reader can find the code.
 
 ## 1.7 Use of AI assistance
 
